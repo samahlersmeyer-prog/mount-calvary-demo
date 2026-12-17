@@ -28,7 +28,18 @@
       const auth = A.getAuth(initializeApp(CFG));
       const btn = gate.querySelector('#mc-in'), err = gate.querySelector('#mc-err');
       btn.hidden = false; err.textContent = '';
-      btn.onclick = () => { err.textContent = ''; A.signInWithPopup(auth, new A.GoogleAuthProvider()).catch((e) => { err.textContent = e.code === 'auth/popup-blocked' ? 'Allow pop-ups for this site, then try again.' : 'Sign-in didn’t finish. Try again.'; }); };
+      // Google refuses sign-in inside app browsers (Gmail, Facebook, Claude, etc.): send people to Safari or Chrome.
+      const inApp = /FBAN|FBAV|Instagram|Line\/|GSA\/|; wv\)|WebView|Claude/i.test(navigator.userAgent);
+      const openOut = (why) => { err.innerHTML = `${why}<br><br>Open this page in <b>Safari</b> or <b>Chrome</b>: tap the ••• or share button and choose “Open in browser”, or copy the link below.<br><button type="button" id="mc-copy" style="margin-top:12px;background:#f6efe4">Copy link</button>`;
+        const c = gate.querySelector('#mc-copy'); c.onclick = () => navigator.clipboard.writeText(location.href).then(() => { c.textContent = 'Link copied'; }, () => { c.textContent = location.href; }); };
+      if (inApp) openOut('Google sign-in doesn’t work inside this app’s browser.');
+      btn.onclick = () => { err.textContent = ''; A.signInWithPopup(auth, new A.GoogleAuthProvider()).catch((e) => {
+        const c = e && e.code || '';
+        if (c === 'auth/popup-closed-by-user' || c === 'auth/cancelled-popup-request') err.textContent = 'Sign-in window closed. Tap the button to try again.';
+        else if (c === 'auth/popup-blocked') err.textContent = 'Your browser blocked the sign-in window. Allow pop-ups for this site, then tap the button again.';
+        else if (c === 'auth/network-request-failed') err.textContent = 'No connection to Google. Check your internet and try again.';
+        else openOut(`Sign-in didn’t finish (${c || 'unknown error'}).`);
+      }); };
       A.onAuthStateChanged(auth, async (u) => {
         if (!u) return;
         if (ALLOWED.includes(await sha((u.email || '').toLowerCase()))) {
