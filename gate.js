@@ -11,14 +11,14 @@
 #mc-gate{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#3a1420;color:#f6efe4;font:17px/1.5 "Source Sans 3",system-ui,sans-serif;padding:24px}
 #mc-gate .c{max-width:380px;text-align:center}#mc-gate h1{font:500 30px/1.15 Fraunces,Georgia,serif;margin:16px 0 8px}
 #mc-gate p{color:#d9c7b8;margin:0 0 22px}#mc-gate button{min-height:48px;padding:0 22px;border:0;border-radius:999px;background:#a9c5a0;color:#1f2a1c;font:700 17px inherit;cursor:pointer}
-#mc-gate .err{color:#f2b8bd;margin-top:16px;min-height:1.5em}#mc-gate svg{width:64px;height:60px}
+#mc-gate .mc-msg{color:#f2b8bd;margin-top:16px;min-height:1.5em}#mc-gate svg{width:64px;height:60px}
 .mc-out{position:fixed;right:12px;bottom:12px;z-index:9998;background:#3a1420;color:#f6efe4;border:1px solid #5a2333;border-radius:999px;padding:8px 14px;font:600 13px system-ui,sans-serif;cursor:pointer;opacity:.85}`;
   const s = document.createElement('style'); s.textContent = css; document.head.appendChild(s);
   document.documentElement.classList.add('mc-locked');
   const gate = document.createElement('div'); gate.id = 'mc-gate';
   gate.innerHTML = `<div class="c"><svg viewBox="0 0 60 56" aria-hidden="true"><path d="M2 54 Q30 28 58 54 Z" fill="#a9c5a0"/><rect x="27.5" y="8" width="5" height="36" rx="1" fill="#f6efe4"/><rect x="19" y="16" width="22" height="5" rx="1" fill="#f6efe4"/></svg>
     <h1>Mount Calvary demo</h1><p>Sign in with the Google account Sam set up for this preview.</p>
-    <button type="button" id="mc-in" hidden>Sign in with Google</button><div class="err" id="mc-err">Loading…</div></div>`;
+    <button type="button" id="mc-in" hidden>Sign in with Google</button><div class="mc-msg" id="mc-err">Loading…</div></div>`;
   const mount = () => document.body.prepend(gate);
   document.body ? mount() : document.addEventListener('DOMContentLoaded', mount);
   const sha = async (t) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map((b) => b.toString(16).padStart(2, '0')).join('');
