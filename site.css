@@ -3,8 +3,8 @@
  * axes: light/grotesk-sans/chromatic-teal · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V (no photographs of the church), slots left for their own pictures */
 /* Hallmark · dropped #sky, #sunHymns, #sunSermon, the old maps link · the hero card replaces the old This Sunday block; directions use the same address */
-@import url("./tokens.css");
-@import url("./base.css");
+@import url("./tokens.css?v=7");
+@import url("./base.css?v=7");
 
 :root { --nav-h: 64px; --demo-h: 40px;
   /* Mount Calvary brand over Ink: wine for the dark bands and actions, sage for "soon" states, parchment paper */
