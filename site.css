@@ -1,17 +1,22 @@
 /* Hallmark · shape: Schedule-led (draw Letter swapped: no letter from the pastor to quote) · genre: editorial · theme: Ink (deal 3/3, seed small-traditional-lutheran-congregation-ec76·a1917492·2026-12-17·r0) · redesign: full · draw: da9f9f
- * hero: Counter · nav: floating pill · footer: statement · imagery: none (slots for the congregation's photos) · signature: this Sunday's service card, live from the clock · ink: paper
+ * hero: Counter · nav: floating pill · footer: statement · imagery: none (slots for the congregation's photos) · signature: this Sunday's service card, live from the clock · ink: paper · brand: Mount Calvary wine and sage, on Sam's ask for color
  * axes: light/grotesk-sans/chromatic-teal · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V (no photographs of the church), slots left for their own pictures */
-/* Hallmark · waive 22 · ink and greys at zero chroma · a notice board is printed in plain black */
-/* Hallmark · waive 81 · data-slot=sanctuary waits on the congregation's own photo · a library church would pass off another building as theirs */
 /* Hallmark · dropped #sky, #sunHymns, #sunSermon, the old maps link · the hero card replaces the old This Sunday block; directions use the same address */
 @import url("./tokens.css");
 @import url("./base.css");
 
-:root { --nav-h: 64px; --demo-h: 40px; }
+:root { --nav-h: 64px; --demo-h: 40px;
+  /* Mount Calvary brand over Ink: wine for the dark bands and actions, sage for "soon" states, parchment paper */
+  --color-paper: #fdfbf7; --color-paper-2: #f6efe4; --color-paper-3: #ece3d6; --color-rule: #e2d6c8; --color-rule-2: #ece3d8;
+  --color-ink: #231519; --color-ink-2: #4a3a40; --color-muted: #6b5a60;
+  --color-accent: #8c2f39; --color-accent-ink: #fdf6ee; --color-accent-soft: #e2ecdc; --color-accent-soft-ink: #2f4a2a;
+  --wine: #3a1420; --wine-2: #5a2333; --sage: #a9c5a0; --on-wine: #fdf6ee; --on-wine-2: #eadfd4; --on-sage: #1f2a1c;
+  --section-gap-s: 80px; }
+@media (max-width: 60rem) { :root { --section-gap-s: 56px; } }
 
 /* demo bar */
-.demo { background: var(--color-paper-3); color: var(--color-ink-2); font-size: var(--text-sm); min-height: var(--demo-h); display: flex; align-items: center; justify-content: center; gap: var(--space-md); padding: var(--space-xs) var(--space-md); flex-wrap: wrap; text-align: center; }
+.demo { background: var(--sage); color: var(--on-sage); font-size: var(--text-sm); min-height: var(--demo-h); display: flex; align-items: center; justify-content: center; gap: var(--space-md); padding: var(--space-xs) var(--space-md); flex-wrap: wrap; text-align: center; }
 .demo a { font-weight: 600; }
 
 /* nav: floating pill */
@@ -27,8 +32,8 @@
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 48px; padding: 0 var(--space-lg); border: var(--rule-hair) solid var(--color-rule); border-radius: 10px; background: var(--color-paper-2); color: var(--color-ink); font-weight: 600; text-decoration: none; transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out); -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .btn:hover { background: var(--color-paper-3); }
 .btn:active { transform: scale(0.97); }
-.btn--primary { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
-.btn--primary:hover { background: var(--color-ink-2); }
+.btn--primary { background: var(--wine); border-color: var(--wine); color: var(--on-wine); }
+.btn--primary:hover { background: var(--wine-2); }
 .nav .btn { min-height: 44px; border-radius: var(--radius-pill); white-space: nowrap; padding-inline: var(--space-md); }
 a { font-weight: 600; transition: text-decoration-color var(--dur-micro) var(--ease-out); }
 a:hover { text-decoration-color: var(--color-accent); }
@@ -37,7 +42,7 @@ a:hover { text-decoration-color: var(--color-accent); }
 .tag--out { background: transparent; box-shadow: inset 0 0 0 var(--rule-hair) var(--color-rule); color: var(--color-muted); }
 
 section { padding-block: var(--section-gap-s); }
-.head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap-columns); align-items: end; margin-bottom: var(--space-xl); }
+.head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap-columns); align-items: end; margin-bottom: var(--space-lg); }
 .head p { color: var(--color-ink-2); }
 @media (max-width: 60rem) { .head { grid-template-columns: minmax(0, 1fr); } }
 .ruled { border-top: var(--rule-hair) solid var(--color-ink); list-style: none; margin: 0; padding: 0; }

@@ -6,13 +6,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mount Calvary Lutheran Church, Fort Wayne</title>
 <meta name="description" content="Mount Calvary Lutheran Church (LCMS), 6721 Old Trail Road, Suite 300, Fort Wayne. Divine Service Sundays at 9:30 am, Bible study at 10:45 am.">
-<meta name="theme-color" content="#fdfdfb">
+<meta name="theme-color" content="#3a1420">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Crect x='14.5' y='5' width='3' height='18' fill='%23fff'/%3E%3Crect x='10' y='10' width='12' height='3' fill='%23fff'/%3E%3Cpath d='M4 28 Q16 18 28 28Z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="site.css">
-<script src="config.js?v=6"></script>
-<script src="gate.js?v=6"></script>
+<script src="config.js?v=7"></script>
+<script src="gate.js?v=7"></script>
 </head>
 <body>
 
@@ -28,6 +28,7 @@
     <li><a href="#events">Coming up</a></li>
     <li><a href="#together">Life together</a></li>
     <li><a href="#story">Our story</a></li>
+    <li><a href="#visit">Visit</a></li>
   </ul>
   <a class="btn btn--primary" href="#visit">Plan a visit</a>
 </nav>
@@ -35,8 +36,10 @@
 <main id="top">
 
 <style>
-.hero { padding-block: var(--space-3xl) var(--section-gap-s); }
-.hero .container { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-3xl); align-items: center; }
+.hero { padding-block: var(--space-2xl) var(--section-gap-s); background: var(--color-paper-2); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.hero .card { background: var(--color-paper); }
+.card .times li b { color: var(--wine); }
+.hero .container { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: center; }
 .hero h1 { max-width: 12ch; }
 .hero .lead { margin-top: var(--space-lg); color: var(--color-ink-2); }
 .hero .actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xl); }
@@ -82,7 +85,7 @@
 </section>
 
 <style>
-.coming { background: var(--color-paper-2); border-block: var(--rule-hair) solid var(--color-rule); }
+.coming { background: var(--color-paper); }
 .events li { display: grid; grid-template-columns: 9rem minmax(0, 1fr) auto; gap: var(--space-lg); padding-block: var(--space-md); align-items: baseline; }
 .events .d { font-weight: 700; font-variant-numeric: tabular-nums; }
 .events h3 { font-size: var(--text-lg); letter-spacing: -0.01em; }
@@ -102,12 +105,12 @@
 <style>
 .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); list-style: none; margin: 0; padding: 0; counter-reset: step; }
 .steps li { border-top: var(--rule-hair) solid var(--color-ink); padding-top: var(--space-md); }
-.steps .n { display: block; font-size: var(--text-display-s); font-weight: 700; letter-spacing: var(--tracking-display); line-height: 1; font-variant-numeric: tabular-nums; }
+.steps .n { color: var(--wine); display: block; font-size: var(--text-display-s); font-weight: 700; letter-spacing: var(--tracking-display); line-height: 1; font-variant-numeric: tabular-nums; }
 .steps h3 { margin-top: var(--space-md); }
 .steps p { margin-top: var(--space-xs); color: var(--color-ink-2); }
 @media (max-width: 60rem) { .steps { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); } }
 </style>
-<section aria-labelledby="sun-h">
+<section aria-labelledby="sun-h" style="background:var(--color-paper-2);border-block:var(--rule-hair) solid var(--color-rule)">
   <div class="container">
     <div class="head">
       <h2 id="sun-h">A Sunday morning</h2>
@@ -122,10 +125,10 @@
 </section>
 
 <style>
-.communion { background: var(--color-ink); color: var(--color-paper); }
+.communion { background: var(--wine); color: var(--color-paper); }
 .communion .container { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--gap-columns); }
 .communion h2 { color: var(--color-paper); }
-.communion p { color: var(--color-paper-3); font-size: var(--text-lead); line-height: 1.5; max-width: 60ch; }
+.communion p { color: var(--on-wine-2); font-size: var(--text-lead); line-height: 1.5; max-width: 60ch; }
 .communion p + p { margin-top: var(--space-md); }
 @media (max-width: 60rem) { .communion .container { grid-template-columns: minmax(0, 1fr); } }
 </style>
@@ -141,11 +144,12 @@
 </section>
 
 <style>
-.groups li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 5fr); gap: var(--space-lg); padding-block: var(--space-lg); align-items: baseline; }
-.groups h3 { font-size: var(--text-xl); }
-.groups .when { font-weight: 600; }
-.groups p { color: var(--color-ink-2); }
-@media (max-width: 60rem) { .groups li { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); } }
+.groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-2xl); border-top: 0; }
+.groups li { padding-block: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); border-bottom: 0; }
+.groups h3 { font-size: var(--text-lg); }
+.groups .when { display: block; margin-top: var(--space-3xs); font-weight: 600; font-size: var(--text-sm); color: var(--color-accent); }
+.groups p { margin-top: var(--space-2xs); color: var(--color-ink-2); }
+@media (max-width: 60rem) { .groups { grid-template-columns: minmax(0, 1fr); } }
 </style>
 <section id="together" aria-labelledby="tog-h">
   <div class="container">
@@ -158,18 +162,18 @@
       <li><h3>Lydia Circle</h3><span class="when">Monthly</span><p>A women’s circle led by Deaconess Jeana Moe for prayer, study and care for one another.</p></li>
       <li><h3>Women’s devotions and prayer</h3><span class="when">Monthly, then lunch at Rich’s</span><p>A morning of devotions and prayer, followed by lunch together at Rich’s Restaurant.</p></li>
       <li><h3>Mighty Mite Box</h3><span class="when">LWML</span><p>Our small change supports Latino Ministry and Pastoral Preparation in the Indiana District.</p></li>
-      <li><h3>Visitation and pastoral care</h3><span class="when">Ongoing</span><p>Pastor Tom and Deaconess Jeana Moe visit members who are homebound or in the hospital. Let the office know who needs a visit.</p></li>
     </ul>
   </div>
 </section>
 
 <style>
 .story { background: var(--color-paper-2); border-block: var(--rule-hair) solid var(--color-rule); }
-.story .container { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); }
+.story .container { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); align-items: start; }
 .story .intro p { margin-top: var(--space-lg); color: var(--color-ink-2); font-size: var(--text-lead); line-height: 1.5; }
-.years li { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: var(--space-lg); padding-block: var(--space-sm); }
+.years li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: var(--space-md); padding-block: var(--space-xs); }
+.years b { color: var(--wine); }
 .years b { font-size: var(--text-lg); font-variant-numeric: tabular-nums; }
-.years li:last-child b { color: var(--color-accent); }
+.years li:last-child b { color: var(--color-accent-soft-ink); }
 .photo-slot { margin-top: var(--space-xl); aspect-ratio: 4 / 3; border-radius: var(--radius-card); border: var(--rule-hair) solid var(--color-rule); display: grid; place-items: center; padding: var(--space-lg); text-align: center; color: var(--color-muted); font-size: var(--text-sm); }
 @media (max-width: 60rem) { .story .container { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); } }
 </style>
@@ -179,7 +183,6 @@
       <h2 id="story-h">Back near where we began</h2>
       <p>Mount Calvary started as a Sunday School mission to Waynedale run by Emmaus Lutheran Church. In 2024 we made the hard decision to sell our Reservation Drive building, and that November we moved to 6721 Old Trail Road, close to our first home on Lower Huntington Road.</p>
       <p>The building has changed. The mission hasn’t: love God, love others, and connect people to one another through Jesus Christ.</p>
-      <div class="photo-slot" data-slot="sanctuary" data-alt="The congregation's own photo of the sanctuary on Old Trail Road"><span>A photo of the sanctuary on Old Trail Road goes here</span></div>
     </div>
     <ol class="ruled years">
       <li><b>1928</b><span>The mission becomes a congregation and builds on Lower Huntington Road.</span></li>
@@ -194,30 +197,15 @@
   </div>
 </section>
 
-<style>
-.people { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); list-style: none; margin: 0; padding: 0; }
-.people li { border-top: var(--rule-hair) solid var(--color-ink); padding-top: var(--space-md); }
-.people .role { display: block; margin-top: var(--space-2xs); color: var(--color-muted); font-size: var(--text-sm); }
-.people p { margin-top: var(--space-sm); color: var(--color-ink-2); }
-.people a { display: inline-flex; min-height: 44px; align-items: center; }
-@media (max-width: 60rem) { .people { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); } }
-</style>
-<section id="people" aria-labelledby="people-h">
-  <div class="container">
-    <div class="head"><h2 id="people-h">Who you’ll meet</h2></div>
-    <ul class="people">
-      <li><h3>Rev. Dr. Thomas Ahlersmeyer</h3><span class="role">Pastor</span><p>Installed January 4, 2026 by Rev. Dr. Daniel Brege, Indiana District President Emeritus. Pastor Tom serves Mount Calvary part-time.</p></li>
-      <li><h3>Deaconess Jeana Moe</h3><span class="role">Visitation and pastoral care</span><p>Coordinates visits to members who are homebound or in the hospital, and leads the Lydia Circle.</p></li>
-      <li><h3>Church office</h3><span class="role">Jordan Croucher</span><p><a href="mailto:church@mtcfw.org">church@mtcfw.org</a><br><a href="tel:+12607474121">(260) 747-4121</a></p></li>
-    </ul>
-  </div>
-</section>
 
 <style>
 .visit { background: var(--color-paper-2); border-top: var(--rule-hair) solid var(--color-rule); }
 .visit .container { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); align-items: start; }
 .visit .lead { margin-top: var(--space-lg); color: var(--color-ink-2); }
 .visit .actions { margin-top: var(--space-xl); display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.who { list-style: none; margin: var(--space-xl) 0 0; padding: 0; display: grid; gap: var(--space-md); }
+.who b { display: block; }
+.who span { color: var(--color-ink-2); font-size: var(--text-sm); }
 .facts li { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: var(--space-lg); padding-block: var(--space-md); }
 .facts b { font-weight: 600; }
 .facts span { color: var(--color-ink-2); }
@@ -232,6 +220,11 @@
         <a class="btn btn--primary" href="https://www.google.com/maps/search/?api=1&query=6721+Old+Trail+Rd+Fort+Wayne+IN+46809" target="_blank" rel="noopener">Get directions</a>
         <a class="btn" href="tel:+12607474121">Call the office</a>
       </div>
+      <ul class="who">
+        <li><b>Rev. Dr. Thomas Ahlersmeyer</b><span>Pastor, installed January 4, 2026. Pastor Tom serves Mount Calvary part-time.</span></li>
+        <li><b>Deaconess Jeana Moe</b><span>Visits members who are homebound or in the hospital, and leads the Lydia Circle.</span></li>
+        <li><b>Jordan Croucher</b><span>Church office, <a href="mailto:church@mtcfw.org">church@mtcfw.org</a></span></li>
+      </ul>
     </div>
     <ul class="ruled facts">
       <li><b>Where</b><span>6721 Old Trail Road, Suite 300, Fort Wayne, IN 46809. We’re in the space the BMV used to occupy.</span></li>
@@ -245,9 +238,9 @@
 </main>
 
 <style>
-.foot { background: var(--color-ink); color: var(--color-paper-3); padding-block: var(--section-gap-s) var(--space-2xl); }
-.foot .statement { font-size: var(--text-section); font-weight: 700; letter-spacing: var(--tracking-display); line-height: 1.05; color: var(--color-paper); max-width: 18ch; }
-.foot .cols { margin-top: var(--space-2xl); padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-ink-2); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); font-size: var(--text-sm); }
+.foot { background: var(--wine); color: var(--on-wine-2); padding-block: var(--section-gap-s) var(--space-2xl); }
+.foot .statement { font-size: var(--text-display-s); font-weight: 700; letter-spacing: var(--tracking-display); line-height: 1.05; color: var(--color-paper); max-width: 18ch; }
+.foot .cols { margin-top: var(--space-2xl); padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--wine-2); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); font-size: var(--text-sm); }
 .foot .cols p + p { margin-top: var(--space-2xs); }
 .foot a { color: var(--color-paper); display: inline-flex; min-height: 32px; align-items: center; }
 @media (max-width: 60rem) { .foot .cols { grid-template-columns: minmax(0, 1fr); } }
@@ -307,7 +300,7 @@
     $('sunHotd').remove();
   }
 
-  $('eventList').innerHTML = EVENTS.filter(([dt]) => parse(dt) >= today).slice(0, 6).map(([dt, t, note]) => {
+  $('eventList').innerHTML = EVENTS.filter(([dt]) => parse(dt) >= today).slice(0, 4).map(([dt, t, note]) => {
     const e = parse(dt), n = daysTo(e);
     const tag = n <= 7 ? `<span class="tag tag--in">${n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : 'This week'}</span>` : '<span></span>';
     return `<li><span class="d">${DAYS[e.getDay()].slice(0, 3)}, ${MON[e.getMonth()].slice(0, 3)} ${e.getDate()}</span><div><h3>${esc(t)}</h3><p>${esc(note)}</p></div>${tag}</li>`;

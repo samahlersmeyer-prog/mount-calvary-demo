@@ -9,7 +9,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Source+Sans+3:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Epilogue:wght@400;500;600;700&display=swap">
 <script src="js/theme.js"></script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mount Calvary Hub">
@@ -315,13 +315,19 @@ a[href="#/numbers"], .themebtn { display: none !important; }
 :root:not([data-theme="dark"]) { --bg:#f8f4ee; --ink:#2a1a1f; --muted:#62525a; --line:#e6ddd3; --soft:#f1eae1; --hover:#f6efe7;
   --accent:#8c2f39; --accent-hover:#74252f; --accent-2:#74252f; --navy:#3a1420; --navy-2:#5a2333; --on-navy:#f6efe4; --on-navy-2:#d9c7b8; --sky:#a9c5a0;
   --gold:#c9a25a; --blue-bg:#f4e6e6; --toast:#2a1a1f; --backdrop:rgba(42,16,24,.5); }
-:root { --serif:"Fraunces", Georgia, serif; --sans:"Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif; }
+
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --navy:#240b13; --navy-2:#3d1622; --accent:#e08a93; --accent-hover:#eda3aa; --accent-2:#eda3aa; --sky:#a9c5a0; --on-accent:#240b13; } }
 :root[data-theme="dark"] { --navy:#240b13; --navy-2:#3d1622; --accent:#e08a93; --accent-hover:#eda3aa; --accent-2:#eda3aa; --sky:#a9c5a0; --on-accent:#240b13; }
 .demo-banner, .demo-banner a { color:#1f2a1c; }
+
+/* Family match with the website: Epilogue throughout, bold tight headings, parchment ground */
+:root { --serif: "Epilogue", system-ui, sans-serif; --sans: "Epilogue", system-ui, -apple-system, "Segoe UI", sans-serif; }
+h1, h2, h3, header .brand span, .stat b, header h1 { font-weight: 700 !important; letter-spacing: -0.02em; }
+.stat small { font: 600 12.5px var(--sans) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--muted) !important; }
+.demo-banner select { background: #fdfbf7 !important; color: #231519; border: 1px solid #cfdcc6; }
 </style>
-<script src="../config.js?v=5"></script>
-<script src="../gate.js?v=5"></script>
+<script src="../config.js?v=7"></script>
+<script src="../gate.js?v=7"></script>
 </head>
 <body>
 <header class="top" id="top"></header>
@@ -329,7 +335,7 @@ a[href="#/numbers"], .themebtn { display: none !important; }
 <nav class="tabbar" id="tabbar" aria-label="Sections"></nav>
 <dialog id="sheet"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="firebase-config.js?v=5"></script>
+<script src="firebase-config.js?v=7"></script>
 <script type="module" src="js/app.js"></script>
 </body>
 </html>

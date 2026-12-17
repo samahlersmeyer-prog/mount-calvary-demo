@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#3a1420">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>Mount Calvary Worship Planner</title>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Worship">
@@ -224,7 +224,7 @@
   /* Mount Calvary palette (matches the Mount Calvary hub) */
   :root { --navy:#3a1420; --navy2:#5a2333; --on-navy:#f6efe4; --on-navy2:#d9c7b8; --glass-gold:#a9c5a0;
     --accent:#8c2f39; --accent2:#74252f; --soft:#f4e6e6; --hover:#f6efe7; --ink2:#62525a;
-    --serif:"Fraunces", Georgia, serif; --sans:"Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif; }
+    }
 
   /* Mount Calvary: base tokens + no leftover Bethlehem blues */
   :root { --bg:#f8f3ec; --card:#fffdf9; --ink:#2a1a1f; --muted:#5b4a50; --line:#e2d6c8; --line2:#ece3d8; }
@@ -239,9 +239,14 @@
   button.primary { background-color: var(--accent); }
   .toolbar button { min-height: 44px; }
   #addMidweek, .obsrow { display: none !important; }
+
+/* Family match with the website: Epilogue throughout, bold tight headings, parchment ground */
+:root { --serif: "Epilogue", system-ui, sans-serif; --sans: "Epilogue", system-ui, -apple-system, "Segoe UI", sans-serif; }
+h1, h2, h3, header h1 { font-weight: 700 !important; letter-spacing: -0.02em; }
+  :root { --bg:#f6efe4; }
 </style>
-<script src="../config.js?v=5"></script>
-<script src="../gate.js?v=5"></script>
+<script src="../config.js?v=7"></script>
+<script src="../gate.js?v=7"></script>
 </head>
 <body>
 <header>
