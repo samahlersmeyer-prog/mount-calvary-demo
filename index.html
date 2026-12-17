@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mount Calvary Lutheran Church · Fort Wayne</title>
+<meta name="claude:search" content="A demo church website with service times, this Sunday's readings and hymns, upcoming events, groups, history timeline and visitor directions. Wine and sage colors with a hill-and-cross illustration. Similar to a small congregation homepage.">
+<meta name="description" content="Mount Calvary Lutheran Church (LCMS), 6721 Old Trail Road, Fort Wayne. Divine Service Sundays 9:30 am, Bible study 10:45 am.">
+<meta name="theme-color" content="#3a1420">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,350;0,9..144,500;0,9..144,600;1,9..144,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233a1420'/%3E%3Cpath d='M6 50 Q32 26 58 50 Z' fill='%23a9c5a0'/%3E%3Crect x='29.5' y='10' width='5' height='30' rx='1' fill='%23f6efe4'/%3E%3Crect x='22' y='17' width='20' height='5' rx='1' fill='%23f6efe4'/%3E%3C/svg%3E">
+<style>
+:root {
+  --paper: #f8f3ec; --paper-2: #efe6da; --ink: #2a1a1f; --ink-2: #5b4a50; --line: #e2d6c8;
+  --wine: #3a1420; --wine-2: #5a2333; --berry: #8c2f39; --sage: #a9c5a0; --sage-ink: #3d5a36; --cream: #f6efe4; --cream-2: #d9c7b8;
+  --serif: "Fraunces", Georgia, serif; --sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ease: cubic-bezier(.16,1,.3,1);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 19px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--sage); color: var(--wine); }
+a { color: var(--berry); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--sage); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.1; letter-spacing: -0.01em; text-wrap: balance; margin: 0; }
+p { margin: 0 0 1em; max-width: 66ch; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.demo { background: var(--sage); color: #1f2a1c; text-align: center; font-size: 15px; padding: 8px 16px; }
+.demo b { font-weight: 700; }
+
+/* Header */
+header.site { background: var(--wine); color: var(--cream); }
+header.site .wrap { display: flex; align-items: center; gap: 20px; min-height: 76px; flex-wrap: wrap; }
+.mark { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; }
+.mark svg { width: 44px; height: 40px; flex: none; }
+.mark b { font: 500 22px/1 var(--serif); display: block; }
+.mark small { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--cream-2); }
+nav.main { margin-left: auto; display: flex; gap: 4px; flex-wrap: wrap; }
+nav.main a { color: var(--cream); text-decoration: none; padding: 10px 12px; border-radius: 8px; font-weight: 600; font-size: 16.5px; }
+nav.main a:hover { background: var(--wine-2); }
+@media (max-width: 760px) { nav.main { margin-left: 0; width: 100%; padding-bottom: 10px; gap: 0; } nav.main a { padding: 8px 10px; font-size: 16px; } }
+
+/* Hero */
+.hero { background: var(--wine); color: var(--cream); position: relative; overflow: hidden; }
+.hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: end; padding-top: 56px; padding-bottom: 0; }
+.hero h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); font-weight: 350; letter-spacing: -0.025em; }
+.hero h1 em { font-style: italic; color: var(--sage); }
+.hero p.lede { font-size: 21px; color: var(--cream-2); margin-top: 20px; max-width: 34ch; }
+.times { margin: 30px 0 48px; display: grid; gap: 2px; max-width: 460px; border-radius: 14px; overflow: hidden; }
+.times div { background: var(--wine-2); padding: 14px 18px; display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
+.times b { font: 500 22px/1.2 var(--serif); }
+.times span { color: var(--cream-2); font-size: 16px; text-align: right; }
+@media (max-width: 520px) { .times div { flex-direction: column; gap: 2px; } .times span { text-align: left; } }
+.hero .art { align-self: end; }
+.hero .art svg { display: block; width: 100%; height: auto; }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: -24px; margin-bottom: 48px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: 999px; font-weight: 700; text-decoration: none; font-size: 17px; transition: transform .2s var(--ease), background .2s; }
+.btn:active { transform: scale(.97); }
+.btn.sage { background: var(--sage); color: #1f2a1c; }
+.btn.sage:hover { background: #bcd4b3; }
+.btn.ghost { color: var(--cream); box-shadow: inset 0 0 0 1.5px var(--cream-2); }
+.btn.ghost:hover { background: var(--wine-2); }
+.btn svg { width: 18px; height: 18px; }
+@media (max-width: 860px) { .hero .wrap { grid-template-columns: 1fr; padding-top: 36px; } .hero .art { max-width: 420px; margin: 0 auto -4px; } .cta { margin-top: 0; } }
+
+/* Sections */
+section { padding: 84px 0; }
+section + section { border-top: 1px solid var(--line); }
+section h2 { font-size: clamp(2rem, 3.6vw, 2.8rem); margin-bottom: 24px; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+@media (max-width: 860px) { .split { grid-template-columns: 1fr; gap: 36px; } section { padding: 60px 0; } }
+
+/* This Sunday */
+.sunday { background: var(--paper-2); }
+.sunday .day { font: 500 15px var(--sans); color: var(--ink-2); }
+.sunday h3 { font-size: 30px; margin: 4px 0 6px; }
+.sunday .sermon { font: italic 400 22px/1.3 var(--serif); color: var(--berry); margin-bottom: 22px; }
+dl.readings { display: grid; grid-template-columns: auto 1fr; gap: 10px 22px; margin: 0 0 26px; }
+dl.readings dt { color: var(--ink-2); font-size: 16px; padding-top: 2px; }
+dl.readings dd { margin: 0; font-weight: 600; }
+ol.hymns { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+ol.hymns li { display: grid; grid-template-columns: 9.5em 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+ol.hymns li span { color: var(--ink-2); font-size: 16px; }
+.feed { font-size: 15px; color: var(--ink-2); margin-top: 16px; display: flex; gap: 8px; align-items: center; }
+.feed i { width: 8px; height: 8px; border-radius: 50%; background: var(--sage-ink); display: inline-block; }
+
+/* Events */
+ul.events { list-style: none; padding: 0; margin: 0; }
+ul.events li { display: grid; grid-template-columns: 76px 1fr; gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--line); align-items: start; }
+ul.events li:first-child { padding-top: 0; }
+.date { text-align: center; border-radius: 12px; background: var(--cream); border: 1px solid var(--line); padding: 8px 0 10px; }
+.date b { display: block; font: 600 28px/1 var(--serif); color: var(--wine); }
+.date small { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); font-weight: 700; }
+ul.events h3 { font: 600 20px/1.3 var(--sans); }
+ul.events p { margin: 2px 0 0; color: var(--ink-2); font-size: 17px; }
+
+/* Life together */
+.groups { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 48px; }
+.groups article { padding: 22px 0; border-top: 1px solid var(--line); }
+.groups h3 { font-size: 24px; margin-bottom: 6px; }
+.groups p { color: var(--ink-2); margin: 0; }
+.groups .when { display: block; font-weight: 700; color: var(--sage-ink); font-size: 16px; margin-bottom: 6px; }
+@media (max-width: 760px) { .groups { grid-template-columns: 1fr; } }
+
+/* Story */
+.story { background: var(--wine); color: var(--cream); }
+.story h2 { color: var(--cream); }
+.story p { color: var(--cream-2); }
+ol.timeline { list-style: none; padding: 0; margin: 0; position: relative; }
+ol.timeline::before { content: ""; position: absolute; left: 66px; top: 8px; bottom: 8px; width: 1.5px; background: var(--wine-2); }
+ol.timeline li { display: grid; grid-template-columns: 52px 1fr; gap: 30px; padding: 10px 0; position: relative; }
+ol.timeline li::after { content: ""; position: absolute; left: 61px; top: 19px; width: 11px; height: 11px; border-radius: 50%; background: var(--wine); box-shadow: inset 0 0 0 2px var(--sage); }
+ol.timeline li.now::after { background: var(--sage); }
+ol.timeline b { font: 600 18px/1.4 var(--serif); color: var(--sage); text-align: right; }
+ol.timeline span { color: var(--cream); }
+
+/* People */
+.people { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.people h3 { font-size: 23px; }
+.people .role { color: var(--berry); font-weight: 700; font-size: 16px; display: block; margin: 4px 0 8px; }
+.people p { color: var(--ink-2); font-size: 17px; }
+@media (max-width: 860px) { .people { grid-template-columns: 1fr; gap: 20px; } }
+
+/* Visit */
+.visit .map { border-radius: 18px; overflow: hidden; background: var(--paper-2); border: 1px solid var(--line); }
+.visit .map svg { display: block; width: 100%; height: auto; }
+.facts { display: grid; gap: 18px; }
+.facts div { display: grid; grid-template-columns: 28px 1fr; gap: 14px; }
+.facts svg { width: 24px; height: 24px; color: var(--berry); margin-top: 3px; }
+.facts b { display: block; }
+.facts span { color: var(--ink-2); }
+
+footer { background: var(--wine); color: var(--cream-2); padding: 48px 0 calc(40px + env(safe-area-inset-bottom)); font-size: 16px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 24px 48px; justify-content: space-between; }
+footer a { color: var(--cream); }
+footer p { margin: 0 0 6px; }
+footer .verse { font: italic 400 20px/1.4 var(--serif); color: var(--cream); max-width: 30ch; }
+</style>
+<script src="config.js"></script>
+<script src="gate.js"></script>
+</head>
+<body>
+<div class="demo"><b>Demo</b> · a proposed new website for Mount Calvary. Events and service times are real; This Sunday comes from the worship planner demo. · <a href="hub/" style="color:#1f2a1c;font-weight:700">Church Hub</a> · <a href="planner/" style="color:#1f2a1c;font-weight:700">Worship Planner</a></div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Mount Calvary Lutheran Church, home">
+      <svg viewBox="0 0 60 56" aria-hidden="true"><path d="M2 54 Q30 28 58 54 Z" fill="#a9c5a0"/><rect x="27.5" y="8" width="5" height="36" rx="1" fill="#f6efe4"/><rect x="19" y="16" width="22" height="5" rx="1" fill="#f6efe4"/></svg>
+      <span><b>Mount Calvary</b><small>Lutheran Church</small></span>
+    </a>
+    <nav class="main" aria-label="Main">
+      <a href="#sunday">This Sunday</a><a href="#events">Events</a><a href="#together">Life together</a><a href="#story">Our story</a><a href="#visit">Visit</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding:0;border:0">
+  <div class="wrap">
+    <div>
+      <h1>Connecting all people to <em>Jesus</em> and each other.</h1>
+      <p class="lede">A Lutheran congregation in Waynedale since 1928, now worshiping on Old Trail Road, near where we began.</p>
+      <div class="times" role="list">
+        <div role="listitem"><b>Divine Service</b><span>Sundays 9:30 am</span></div>
+        <div role="listitem"><b>Bible Study</b><span>Sundays 10:45 am, after fellowship</span></div>
+        <div role="listitem"><b>Christmas Eve</b><span>Thursday, Dec 24 · 4:00 pm</span></div>
+      </div>
+      <div class="cta">
+        <a class="btn sage" href="#visit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Plan a visit</a>
+        <a class="btn ghost" href="https://www.youtube.com/results?search_query=Mount+Calvary+Lutheran+Church+Fort+Wayne" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>Watch online</a>
+      </div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 420 340">
+        <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a2333" stop-opacity="0"/><stop offset="1" stop-color="#5a2333"/></linearGradient></defs>
+        <circle cx="210" cy="150" r="96" fill="#e8b86a" opacity=".16"/>
+        <path d="M-10 340 C 80 250, 150 205, 210 205 C 270 205, 340 250, 430 340 Z" fill="#a9c5a0"/>
+        <path d="M-10 340 C 60 300, 120 280, 180 292 C 250 306, 330 270, 430 300 L 430 340 Z" fill="#8fb086"/>
+        <g fill="#f6efe4"><rect x="203" y="70" width="14" height="140" rx="2"/><rect x="176" y="98" width="68" height="13" rx="2"/></g>
+        <g fill="#f6efe4" opacity=".7"><rect x="116" y="150" width="8" height="80" rx="1.5"/><rect x="100" y="168" width="40" height="8" rx="1.5"/><rect x="296" y="150" width="8" height="80" rx="1.5"/><rect x="280" y="168" width="40" height="8" rx="1.5"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="sunday" id="sunday">
+  <div class="wrap split">
+    <div>
+      <h2>This Sunday</h2>
+      <p class="day" id="sunDate"></p>
+      <h3 id="sunName"></h3>
+      <p class="sermon" id="sunSermon"></p>
+      <dl class="readings" id="sunReadings"></dl>
+      <p class="feed"><i></i> Filled in automatically from the worship planner each week.</p>
+    </div>
+    <div>
+      <h2 style="font-size:24px;margin-bottom:14px">Hymns</h2>
+      <ol class="hymns" id="sunHymns"></ol>
+      <p style="margin-top:22px"><a href="#bulletin">Download this week’s bulletin</a> · <a href="#messenger">December Monthly Messenger</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="events">
+  <div class="wrap split">
+    <div>
+      <h2>Coming up</h2>
+      <p>Everyone is welcome at everything on this list. Questions? Call the church office at <a href="tel:+12607474121">(260) 747-4121</a>.</p>
+    </div>
+    <ul class="events" id="eventList"></ul>
+  </div>
+</section>
+
+<section id="together">
+  <div class="wrap">
+    <h2>Life together</h2>
+    <div class="groups">
+      <article><span class="when">Wednesdays · 10 am to about 1 pm</span><h3>Wednesday Activity Group</h3><p>Games, puzzles, service projects and good company in the middle of the week. Bring a friend.</p></article>
+      <article><span class="when">Sundays · 10:45 am</span><h3>Bible Study</h3><p>Stay after fellowship for an hour in God’s Word with Pastor Tom.</p></article>
+      <article><span class="when">Monthly</span><h3>Lydia Circle</h3><p>A deaconess gathering for prayer, study and care for one another.</p></article>
+      <article><span class="when">Monthly · then lunch at Rich’s</span><h3>Women’s Devotions &amp; Prayer</h3><p>A morning of devotions and prayer, followed by lunch together at Rich’s Restaurant.</p></article>
+      <article><span class="when">LWML</span><h3>Mighty Mite Box</h3><p>Our small change supports Latino Ministry and Pastoral Preparation in the Indiana District.</p></article>
+      <article><span class="when">Ongoing</span><h3>Visitation &amp; Pastoral Care</h3><p>Pastor Karl Frincke and Deaconess Jeana Moe visit members who are homebound or in the hospital. Let the office know who needs a visit.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="story" id="story">
+  <div class="wrap split">
+    <div>
+      <h2>Back near where we began</h2>
+      <p>Mount Calvary started as a Sunday School mission to Waynedale run by Emmaus Lutheran Church. In 2024 we made the hard decision to sell our Reservation Drive building, and that November we moved to 6721 Old Trail Road, close to our first home on Lower Huntington Road.</p>
+      <p>The building has changed. The mission hasn’t: love God, love others, and connect people to one another through Jesus Christ.</p>
+    </div>
+    <ol class="timeline">
+      <li><b>1928</b><span>The mission becomes a congregation and builds on Lower Huntington Road.</span></li>
+      <li><b>1929</b><span>Mount Calvary Lutheran Church &amp; School opens, with Pastor Herman H. Backs as pastor, principal and teacher.</span></li>
+      <li><b>1955</b><span>A new school building and an enlarged chapel.</span></li>
+      <li><b>1990</b><span>The preschool opens.</span></li>
+      <li><b>1997</b><span>The congregation moves to Reservation Drive.</span></li>
+      <li><b>2002</b><span>The Family Life Center and gym are dedicated.</span></li>
+      <li><b>2024</b><span>The Reservation Drive property is sold. In November we move to Old Trail Road.</span></li>
+      <li class="now"><b>2026</b><span>Pastor Tom Ahlersmeyer is installed on January 4.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="people">
+  <div class="wrap">
+    <h2>Who you’ll meet</h2>
+    <div class="people">
+      <div><h3>Rev. Dr. Thomas Ahlersmeyer</h3><span class="role">Pastor</span><p>Installed January 4, 2026 by Rev. Dr. Daniel Brege, Indiana District President Emeritus. Pastor Tom serves Mount Calvary part-time.</p></div>
+      <div><h3>Deaconess Jeana Moe</h3><span class="role">Visitation &amp; Pastoral Care</span><p>Coordinates visits with Pastor Karl Frincke and leads the Lydia Circle.</p></div>
+      <div><h3>Church Office</h3><span class="role">Jordan Croucher</span><p><a href="mailto:church@mtcfw.org">church@mtcfw.org</a><br><a href="tel:+12607474121">(260) 747-4121</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap split">
+    <div>
+      <h2>Your first Sunday</h2>
+      <div class="facts">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><p><b>6721 Old Trail Road, Suite 300</b><span>Fort Wayne, IN 46809. We’re in the space the BMV used to occupy.</span></p></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="2"/><path d="M7 18v2M17 18v2M3 12h18"/></svg><p><b>Parking</b><span>Use the building’s lot, then follow the signs to Suite 300.</span></p></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><p><b>About an hour</b><span>The Divine Service begins at 9:30. Stay for coffee and fellowship, then Bible study at 10:45.</span></p></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H5.2L4 17.2z"/><path d="M8 9h8M8 12h5"/></svg><p><b>Mail</b><span>P.O. Box 9590, Fort Wayne, IN 46899</span></p></div>
+      </div>
+      <p style="margin-top:28px"><a class="btn sage" href="https://www.google.com/maps/search/?api=1&query=6721+Old+Trail+Rd+Fort+Wayne+IN+46809" target="_blank" rel="noopener">Get directions</a></p>
+    </div>
+    <div class="map" aria-hidden="true">
+      <svg viewBox="0 0 480 360">
+        <rect width="480" height="360" fill="#efe6da"/>
+        <path d="M0 250 C 120 240, 260 262, 480 238" stroke="#fff" stroke-width="22" fill="none"/>
+        <path d="M0 250 C 120 240, 260 262, 480 238" stroke="#e2d6c8" stroke-width="1.5" fill="none" stroke-dasharray="10 10"/>
+        <text x="300" y="232" font-family="Source Sans 3, sans-serif" font-size="15" fill="#5b4a50">Old Trail Rd</text>
+        <rect x="250" y="120" width="150" height="92" rx="6" fill="#f8f3ec" stroke="#d9c7b8"/>
+        <rect x="262" y="132" width="62" height="68" rx="4" fill="#3a1420"/>
+        <text x="270" y="172" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="700" fill="#f6efe4">Suite</text><text x="270" y="188" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="700" fill="#f6efe4">300</text>
+        <g fill="#cbbba9"><rect x="334" y="138" width="10" height="20" rx="2"/><rect x="350" y="138" width="10" height="20" rx="2"/><rect x="366" y="138" width="10" height="20" rx="2"/><rect x="334" y="176" width="10" height="20" rx="2"/><rect x="350" y="176" width="10" height="20" rx="2"/><rect x="366" y="176" width="10" height="20" rx="2"/></g>
+        <circle cx="293" cy="110" r="14" fill="#8c2f39"/><path d="M293 124 l-6 10 h12z" fill="#8c2f39"/><circle cx="293" cy="110" r="5" fill="#f8f3ec"/>
+        <text x="40" y="320" font-family="Fraunces, serif" font-style="italic" font-size="16" fill="#5b4a50">Suite 300 · the former BMV space</text>
+      </svg>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><p class="verse">“This is the day that the Lord has made; let us rejoice and be glad in it.”</p><p>Psalm 118:24</p></div>
+    <div><p><b style="color:var(--cream)">Mount Calvary Lutheran Church</b></p><p>6721 Old Trail Rd., Suite 300, Fort Wayne, IN 46809</p><p><a href="tel:+12607474121">(260) 747-4121</a> · <a href="mailto:church@mtcfw.org">church@mtcfw.org</a></p><p>Lutheran Church–Missouri Synod · Indiana District</p></div>
+  </div>
+</footer>
+
+<script>
+// "This Sunday" — on the live site this comes from the worship planner's nightly feed (this-sunday.json).
+const SUNDAYS = [
+  { date: '2026-12-20', name: 'Fourth Sunday in Advent', sermon: 'Behold, the Virgin',
+    readings: [['Old Testament', '2 Samuel 7:1–11, 16'], ['Psalm', 'Psalm 89:1–5 (19–29)'], ['Epistle', 'Romans 16:25–27'], ['Gospel', 'Luke 1:26–38']],
+    hymns: [['Opening', 'LSB 332 Savior of the Nations, Come'], ['Sermon hymn', 'LSB 357 O Come, O Come, Emmanuel'], ['Distribution', 'LSB 359 Lo, How a Rose E’er Blooming'], ['Closing', 'LSB 350 Come, Thou Precious Ransom, Come']] },
+  { date: '2026-12-27', name: 'First Sunday after Christmas', sermon: '',
+    readings: [['Old Testament', 'Isaiah 61:10—62:3'], ['Psalm', 'Psalm 111'], ['Epistle', 'Galatians 4:4–7'], ['Gospel', 'Luke 2:22–40']],
+    hymns: [['Opening', 'LSB 379 O Come, All Ye Faithful'], ['Hymn of praise', 'LSB 368 Angels We Have Heard on High'], ['Sermon hymn', 'LSB 370 What Child Is This'], ['Closing', 'LSB 387 Joy to the World']] },
+  { date: '2027-01-03', name: 'Second Sunday after Christmas', sermon: '',
+    readings: [['Old Testament', '1 Kings 3:4–15'], ['Psalm', 'Psalm 119:97–104'], ['Epistle', 'Ephesians 1:3–14'], ['Gospel', 'Luke 2:40–52']],
+    hymns: [['Opening', 'LSB 397 As with Gladness Men of Old'], ['Sermon hymn', 'LSB 399 The Star Proclaims the King Is Here'], ['Closing', 'LSB 395 O Morning Star, How Fair and Bright']] },
+];
+const EVENTS = [
+  ['2026-12-19', 'Crafty Saturday', '1–3 pm, weather permitting.'],
+  ['2026-12-20', 'Mighty Mite Box collection', 'During the Divine Service.'],
+  ['2026-12-21', 'Remembrance and Renewal', '4:30 pm. A quiet service for anyone grieving through the holidays.'],
+  ['2026-12-24', 'Christmas Eve worship', '4:00 pm.'],
+  ['2027-01-09', 'Lydia Circle', '10:30 am deaconess gathering.'],
+  ['2027-01-12', 'Women’s devotions & prayer', '10 am, then lunch at Rich’s Restaurant.'],
+  ['2027-01-16', 'Taking down the Christmas trees', '9 am. Many hands make light work.'],
+  ['2027-04-16', 'Indiana District LWML Retreat', 'April 16–17 at the Farmstead Inn, Shipshewana.'],
+];
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const parse = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const today = new Date(); today.setHours(0, 0, 0, 0);
+const sun = SUNDAYS.find((s) => parse(s.date) >= today) || SUNDAYS[SUNDAYS.length - 1];
+const d = parse(sun.date);
+document.getElementById('sunDate').textContent = `Sunday, ${['January','February','March','April','May','June','July','August','September','October','November','December'][d.getMonth()]} ${d.getDate()} · 9:30 am`;
+document.getElementById('sunName').textContent = sun.name;
+const sermon = document.getElementById('sunSermon');
+if (sun.sermon) sermon.textContent = `“${sun.sermon}”`; else sermon.remove();
+document.getElementById('sunReadings').innerHTML = sun.readings.map(([l, r]) => `<dt>${esc(l)}</dt><dd>${esc(r)}</dd>`).join('');
+document.getElementById('sunHymns').innerHTML = sun.hymns.map(([l, h]) => `<li><span>${esc(l)}</span>${esc(h)}</li>`).join('');
+document.getElementById('eventList').innerHTML = EVENTS.filter(([dt]) => parse(dt) >= today).slice(0, 6)
+  .map(([dt, t, n]) => { const e = parse(dt); return `<li><div class="date"><small>${MON[e.getMonth()]}</small><b>${e.getDate()}</b></div><div><h3>${esc(t)}</h3><p>${esc(n)}</p></div></li>`; }).join('');
+</script>
+</body>
+</html>
