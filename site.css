@@ -20,7 +20,7 @@
 .demo a { font-weight: 600; }
 
 /* nav: floating pill */
-.nav { position: sticky; top: var(--space-sm); z-index: var(--z-sticky-nav); margin: var(--space-sm) auto 0; width: min(100% - 2 * var(--space-md), 1120px); min-height: var(--nav-h); display: flex; align-items: center; gap: var(--space-md); padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-lg); background: var(--color-paper); border-radius: var(--radius-pill); box-shadow: var(--shadow-card); }
+.nav { position: sticky; top: var(--space-sm); z-index: var(--z-sticky-nav); margin: var(--space-sm) auto 0; width: min(100% - 2 * var(--gutter), var(--container) - 2 * var(--gutter)); min-height: var(--nav-h); display: flex; align-items: center; gap: var(--space-md); padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-lg); background: var(--color-paper); border-radius: var(--radius-pill); box-shadow: var(--shadow-card); }
 .mark { display: flex; align-items: center; gap: var(--space-sm); text-decoration: none; font-weight: 700; letter-spacing: -0.02em; min-height: 44px; }
 .mark svg { width: 28px; height: 28px; flex: none; }
 .nav ul { list-style: none; display: flex; gap: var(--space-2xs); margin: 0 0 0 auto; padding: 0; }
