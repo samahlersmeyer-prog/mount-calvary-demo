@@ -26,7 +26,7 @@
   Promise.all([import(`https://www.gstatic.com/firebasejs/${v}/firebase-app.js`), import(`https://www.gstatic.com/firebasejs/${v}/firebase-auth.js`)])
     .then(([{ initializeApp }, A]) => {
       const auth = A.getAuth(initializeApp(CFG));
-      const btn = document.getElementById('mc-in'), err = document.getElementById('mc-err');
+      const btn = gate.querySelector('#mc-in'), err = gate.querySelector('#mc-err');
       btn.hidden = false; err.textContent = '';
       btn.onclick = () => { err.textContent = ''; A.signInWithPopup(auth, new A.GoogleAuthProvider()).catch((e) => { err.textContent = e.code === 'auth/popup-blocked' ? 'Allow pop-ups for this site, then try again.' : 'Sign-in didn’t finish. Try again.'; }); };
       A.onAuthStateChanged(auth, async (u) => {
@@ -38,5 +38,5 @@
         } else { err.textContent = `${u.email} isn’t on the list for this demo. Ask Sam to add you.`; A.signOut(auth); }
       });
     })
-    .catch(() => { document.getElementById('mc-err').textContent = 'Couldn’t load sign-in. Check your connection and reload.'; });
+        .catch(() => { gate.querySelector('#mc-err').textContent = 'Couldn’t load sign-in. Check your connection and reload.'; });
 })();
