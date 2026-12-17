@@ -1,0 +1,47 @@
+/* Hallmark · shape: Schedule-led (draw Letter swapped: no letter from the pastor to quote) · genre: editorial · theme: Ink (deal 3/3, seed small-traditional-lutheran-congregation-ec76·a1917492·2026-12-17·r0) · redesign: full · draw: da9f9f
+ * hero: Counter · nav: floating pill · footer: statement · imagery: none (slots for the congregation's photos) · signature: this Sunday's service card, live from the clock · ink: paper
+ * axes: light/grotesk-sans/chromatic-teal · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V (no photographs of the church), slots left for their own pictures */
+/* Hallmark · waive 22 · ink and greys at zero chroma · a notice board is printed in plain black */
+/* Hallmark · waive 81 · data-slot=sanctuary waits on the congregation's own photo · a library church would pass off another building as theirs */
+/* Hallmark · dropped #sky, #sunHymns, #sunSermon, the old maps link · the hero card replaces the old This Sunday block; directions use the same address */
+@import url("./tokens.css");
+@import url("./base.css");
+
+:root { --nav-h: 64px; --demo-h: 40px; }
+
+/* demo bar */
+.demo { background: var(--color-paper-3); color: var(--color-ink-2); font-size: var(--text-sm); min-height: var(--demo-h); display: flex; align-items: center; justify-content: center; gap: var(--space-md); padding: var(--space-xs) var(--space-md); flex-wrap: wrap; text-align: center; }
+.demo a { font-weight: 600; }
+
+/* nav: floating pill */
+.nav { position: sticky; top: var(--space-sm); z-index: var(--z-sticky-nav); margin: var(--space-sm) auto 0; width: min(100% - 2 * var(--space-md), 1120px); min-height: var(--nav-h); display: flex; align-items: center; gap: var(--space-md); padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-lg); background: var(--color-paper); border-radius: var(--radius-pill); box-shadow: var(--shadow-card); }
+.mark { display: flex; align-items: center; gap: var(--space-sm); text-decoration: none; font-weight: 700; letter-spacing: -0.02em; min-height: 44px; }
+.mark svg { width: 28px; height: 28px; flex: none; }
+.nav ul { list-style: none; display: flex; gap: var(--space-2xs); margin: 0 0 0 auto; padding: 0; }
+.nav ul a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-sm); border-radius: var(--radius-pill); text-decoration: none; font-weight: 600; font-size: var(--text-sm); color: var(--color-ink-2); }
+.nav ul a:hover { background: var(--color-paper-2); color: var(--color-ink); }
+@media (max-width: 60rem) { .nav ul { display: none; } .nav .btn { margin-left: auto; } }
+
+/* controls */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 48px; padding: 0 var(--space-lg); border: var(--rule-hair) solid var(--color-rule); border-radius: 10px; background: var(--color-paper-2); color: var(--color-ink); font-weight: 600; text-decoration: none; transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out); -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.btn:hover { background: var(--color-paper-3); }
+.btn:active { transform: scale(0.97); }
+.btn--primary { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
+.btn--primary:hover { background: var(--color-ink-2); }
+.nav .btn { min-height: 44px; border-radius: var(--radius-pill); white-space: nowrap; padding-inline: var(--space-md); }
+a { font-weight: 600; transition: text-decoration-color var(--dur-micro) var(--ease-out); }
+a:hover { text-decoration-color: var(--color-accent); }
+.tag { display: inline-flex; align-items: center; min-height: 26px; padding: 0 var(--space-sm); border-radius: var(--radius-pill); font-size: var(--text-xs); font-weight: 600; background: var(--color-paper-3); color: var(--color-ink-2); white-space: nowrap; }
+.tag--in { background: var(--color-accent-soft); color: var(--color-accent-soft-ink); }
+.tag--out { background: transparent; box-shadow: inset 0 0 0 var(--rule-hair) var(--color-rule); color: var(--color-muted); }
+
+section { padding-block: var(--section-gap-s); }
+.head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap-columns); align-items: end; margin-bottom: var(--space-xl); }
+.head p { color: var(--color-ink-2); }
+@media (max-width: 60rem) { .head { grid-template-columns: minmax(0, 1fr); } }
+.ruled { border-top: var(--rule-hair) solid var(--color-ink); list-style: none; margin: 0; padding: 0; }
+.ruled > li { border-bottom: var(--rule-hair) solid var(--color-rule); }
+.well { background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); }
+.muted { color: var(--color-muted); }
+small, .small { font-size: var(--text-sm); }
