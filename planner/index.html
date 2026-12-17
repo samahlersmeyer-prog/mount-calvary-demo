@@ -8,7 +8,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>Mount Calvary Worship Planner</title>
-<meta name="claude:search" content="A demo worship planning app built on the church year and the LSB three-year lectionary. Plan each Sunday's hymns, order of service, sermon and musicians. Runs in preview mode with sample plans.">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Worship">
 <style>
@@ -226,9 +225,23 @@
   :root { --navy:#3a1420; --navy2:#5a2333; --on-navy:#f6efe4; --on-navy2:#d9c7b8; --glass-gold:#a9c5a0;
     --accent:#8c2f39; --accent2:#74252f; --soft:#f4e6e6; --hover:#f6efe7; --ink2:#62525a;
     --serif:"Fraunces", Georgia, serif; --sans:"Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif; }
+
+  /* Mount Calvary: base tokens + no leftover Bethlehem blues */
+  :root { --bg:#f8f3ec; --card:#fffdf9; --ink:#2a1a1f; --muted:#5b4a50; --line:#e2d6c8; --line2:#ece3d8; }
+  a { color: var(--accent2); text-underline-offset: 3px; }
+  #mode .link, .toast button { color: #a9c5a0; }
+  .row.feast { background: #f3ece2; }
+  .row.next { box-shadow: none; background: #eef3ea; }
+  .reviewbar, .reviewq { background: #eef3ea; border-color: #cfdcc6; }
+  .badge.rev { background: #e4eedf; color: #3d5a36; }
+  .checks .info { background: #f1eae1; color: #5b4a50; }
+  select, input, textarea, button { background-color: var(--card); }
+  button.primary { background-color: var(--accent); }
+  .toolbar button { min-height: 44px; }
+  #addMidweek, .obsrow { display: none !important; }
 </style>
-<script src="../config.js?v=3"></script>
-<script src="../gate.js?v=3"></script>
+<script src="../config.js?v=4"></script>
+<script src="../gate.js?v=4"></script>
 </head>
 <body>
 <header>
@@ -236,7 +249,7 @@
     <h1><small>Mount Calvary Lutheran Church · Fort Wayne</small>Worship Planner</h1>
     <div id="mode"></div>
   </div>
-  <nav class="tabs" aria-label="Sections"><button data-view="calendar" class="on" aria-current="page">Church Year</button><button data-view="series">Sermon Series</button><button data-view="hymns">Hymns</button><button data-view="choir">Choir</button><button data-view="serving">Serving</button><button data-view="website">Website</button><button data-view="reports">Reports</button><span class="ind" aria-hidden="true"></span></nav>
+  <nav class="tabs" aria-label="Sections"><button data-view="calendar" class="on" aria-current="page">Church Year</button><button data-view="hymns">Hymns</button><button data-view="serving">Serving</button><button data-view="website">Website</button><button data-view="reports">Reports</button><span class="ind" aria-hidden="true"></span></nav>
 </header>
 <main id="app" aria-busy="true"><div class="card" aria-label="Loading"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div></main>
 <script>window.FIREBASE_CONFIG = {};</script>
@@ -1015,15 +1028,15 @@
   const ds3 = (h) => [
     S('Prelude'),
     S('Opening Hymn', h.opening || ''),
-    S('Hymn of Praise', h.praise || ''),
-    S('Gospel Alleluia', h.verse || '190 Alleluia & Verse'),
-    S('Sermon Hymn', h.sermon || ''),
-    S('Creed', 'Nicene — LSB 206'),
+    ...(h.praise === null ? [] : [S('Hymn of Praise', h.praise || 'Gloria in Excelsis')]),
+    S('Gospel Alleluia', h.verse || 'p. 190 Alleluia & Verse'),
+    S('Hymn of the Day', h.sermon || ''),
+    S('Creed', 'Nicene Creed'),
     S('Prayer of the Church'),
-    S('Offertory', '192–193'),
-    S('Sanctus / Agnus Dei', 'Sanctus 195, Agnus Dei 198'),
+    S('Offertory', 'p. 192–193'),
+    S('Sanctus / Agnus Dei', 'Sanctus p. 195, Agnus Dei p. 198'),
     S('Distribution', h.distribution || ''),
-    S('Nunc Dimittis', '199'),
+    S('Nunc Dimittis', 'p. 199'),
     S('Closing Hymn', h.closing || ''),
     S('Postlude'),
   ];
@@ -1031,27 +1044,27 @@
 
   const PLANS = {
     '2026-12-20': {
-      setting: 'Divine Service, Setting Three', services: SUN(), preacher: 'Pastor Tom', sermonTitle: 'Behold, the Virgin',
-      slots: ds3({ opening: 'LSB 332 "Savior of the Nations, Come"', praise: 'None (Advent)', verse: 'Verse for Advent',
+      setting: 'Divine Service, Setting Three', services: SUN(), preacher: 'Pastor Tom', sermonTitle: 'Behold, the Handmaid of the Lord',
+      slots: ds3({ opening: 'LSB 332 "Savior of the Nations, Come"', praise: null, verse: 'Verse for Advent',
         sermon: 'LSB 357 "O Come, O Come, Emmanuel"', distribution: 'LSB 359 "Lo, How a Rose E\'er Blooming"', closing: 'LSB 350 "Come, Thou Precious Ransom, Come"' }),
       flags: [SAMPLE, 'Mighty Mite Box collection this Sunday.'],
     },
     '2026-12-27': {
       setting: 'Divine Service, Setting Three', services: SUN(), preacher: 'Pastor Tom',
       slots: ds3({ opening: 'LSB 379 "O Come, All Ye Faithful"', praise: 'LSB 368 "Angels We Have Heard on High"',
-        sermon: 'LSB 370 "What Child Is This"', distribution: 'LSB 383 "A Great and Mighty Wonder"', closing: 'LSB 387 "Joy to the World"' }),
+        sermon: 'LSB 389 "Let All Together Praise Our God"', distribution: 'LSB 370 "What Child Is This"', closing: 'LSB 387 "Joy to the World"' }),
       flags: [SAMPLE],
     },
     '2027-01-03': {
       setting: 'Divine Service, Setting Three', services: SUN(), preacher: 'Pastor Tom',
-      slots: ds3({ opening: 'LSB 397 "As with Gladness Men of Old"', sermon: 'LSB 399 "The Star Proclaims the King Is Here"',
+      slots: ds3({ opening: 'LSB 384 "Of the Father\'s Love Begotten"', sermon: 'LSB 410 "Within the Father\'s House"',
         distribution: 'LSB 402 "The Only Son from Heaven"', closing: 'LSB 395 "O Morning Star, How Fair and Bright"' }),
       flags: [SAMPLE],
     },
     '2027-01-10': {
       setting: 'Divine Service, Setting Three', services: SUN(), preacher: 'Pastor Tom',
-      slots: ds3({ opening: 'LSB 394 "Songs of Thankfulness and Praise"', sermon: 'LSB 405 "To Jordan\'s River Came Our Lord"',
-        distribution: 'LSB 404 "Jesus, Once with Sinners Numbered"', closing: 'LSB 410 "Within the Father\'s House"' }),
+      slots: ds3({ opening: 'LSB 394 "Songs of Thankfulness and Praise"', sermon: 'LSB 406 "To Jordan Came the Christ, Our Lord"',
+        distribution: 'LSB 405 "To Jordan\'s River Came Our Lord"', closing: 'LSB 596 "All Christians Who Have Been Baptized"' }),
       flags: [SAMPLE],
     },
   '2026-12-24': {
@@ -1308,24 +1321,24 @@
     const season = day.season;
     const praise = season === 'Advent' ? 'None (omitted in Advent)' : (season === 'Lent' || season === 'Holy Week') ? 'None (omitted in Lent)' : '';
     const alleluia = (season === 'Lent' || season === 'Holy Week') ? 'Verse for Lent' : '';
-    const creed = day.key === 'trinity' ? 'Athanasian Creed (LSB 319)' : 'Nicene';
+    const creed = day.key === 'trinity' ? 'Athanasian Creed (LSB p. 319)' : 'Nicene Creed';
     let slots;
     if (/Three/.test(setting)) {
-      slots = [S('Opening Hymn'), S('Hymn of Praise', praise), S('Gospel Alleluia', alleluia || '190 Alleluia & Verse'),
-        S('Sermon Hymn'), S('Creed', creed), S('Offertory', '192–193'), S('Sanctus / Agnus Dei', 'Sanctus 195, Agnus Dei 198'),
-        S('Distribution', 'Prayerful Meditation'), S('Nunc Dimittis', '199'), S('Closing Hymn')];
+      slots = [S('Opening Hymn'), S('Hymn of Praise', praise), S('Gospel Alleluia', alleluia || 'p. 190 Alleluia & Verse'),
+        S('Hymn of the Day'), S('Creed', creed), S('Offertory', 'p. 192–193'), S('Sanctus / Agnus Dei', 'Sanctus p. 195, Agnus Dei p. 198'),
+        S('Distribution', ''), S('Nunc Dimittis', 'p. 199'), S('Closing Hymn')];
     } else if (/Four/.test(setting)) {
-      slots = [S('Prelude'), S('Opening Hymn'), S('Hymn of Praise', praise || 'LSB 204 Gloria in Excelsis'), S('Gospel Alleluia', alleluia || 'LSB 205 Alleluia & Verse'), S('Sermon Hymn'),
-        S('Creed', creed === 'Nicene' ? 'Nicene — LSB 206' : creed), S('Prayer of the Church'), S('Offertory', 'LSB 159–160'),
+      slots = [S('Prelude'), S('Opening Hymn'), S('Hymn of Praise', praise || 'LSB 204 Gloria in Excelsis'), S('Gospel Alleluia', alleluia || 'LSB 205 Alleluia & Verse'), S('Hymn of the Day'),
+        S('Creed', creed === 'Nicene Creed' ? 'Nicene Creed (p. 206)' : creed), S('Prayer of the Church'), S('Offertory', 'LSB 159–160'),
         S('Sanctus / Agnus Dei', 'LSB 208 Sanctus, 210 Agnus Dei'), S('Distribution', 'Prayerful Meditation'),
         S('Post-Communion', 'LSB 211'), S('Closing Hymn'), S('Postlude')];
     } else if (/Divine Service/.test(setting)) {
       const one = /One|Two/.test(setting);
       slots = [S('Prelude'), S('Opening Hymn'), S('Hymn of Praise', praise), S(one ? 'Alleluia and Verse' : 'Gospel Acclamation', alleluia),
-        S('Sermon Hymn'), S('Creed', creed), S('Offertory'), S('Sanctus'), S('Agnus Dei'), S('Distribution'),
+        S('Hymn of the Day'), S('Creed', creed), S('Offertory'), S('Sanctus'), S('Agnus Dei'), S('Distribution'),
         S(one ? 'Nunc Dimittis' : 'Post-Communion Canticle'), S('Closing Hymn'), S('Postlude')];
     } else {
-      slots = [S('Prelude'), S('Opening Hymn'), S('Psalmody'), S('Office Hymn'), S('Sermon Hymn'), S('Canticle'), S('Closing Hymn'), S('Postlude')];
+      slots = [S('Prelude'), S('Opening Hymn'), S('Psalmody'), S('Office Hymn'), S('Hymn of the Day'), S('Canticle'), S('Closing Hymn'), S('Postlude')];
     }
     if (season === 'Advent' && !/Three/.test(setting)) slots.splice(3, 0, S('Candle Lighting Ceremony', 'TFBF 37 "He Came Down"'));
     return slots;
@@ -1335,7 +1348,7 @@
     const isSun = CY.dow(CY.parse(day.date)) === 0;
     const slots = defaultSlots(setting, day);
     const hd = HY.hotd(day.key, day.series || 'A')[0];
-    const sh = slots.find((x) => x.label === 'Sermon Hymn');
+    const sh = slots.find((x) => x.label === 'Hymn of the Day');
     if (hd && sh && !sh.value) { sh.value = `LSB ${hd.n} "${hd.title}"`; sh.note = 'Hymn of the Day'; }
     return {
       setting,
@@ -1704,7 +1717,7 @@
     const hds = HY.hotd(obs ? obs.key : day.key, day.series || 'A');
     if (hds.length) {
       h += `<div class="hotd"><span class="lbl">Hymn of the Day (LSB)</span>${hds.map((x, i) => `<div><b>${esc(x.n)}</b> ${esc(x.title)}${i ? ' <span class="muted">(also listed)</span>' : ''}
-        ${store.canEdit && !p.locked ? `<button class="link" data-act="useHotd" data-n="${esc(x.n)}">Use as Sermon Hymn</button>` : ''}</div>`).join('')}</div>`;
+        ${store.canEdit && !p.locked ? `<button class="link" data-act="useHotd" data-n="${esc(x.n)}">Use as Hymn of the Day</button>` : ''}</div>`).join('')}</div>`;
     }
     const ss = seasonSection(obs ? null : day);
     if (ss) h += `<div class="hotd"><a href="#hymns" data-hsec="${esc(ss)}">Browse ${esc(ss)} hymns →</a></div>`;
@@ -2446,7 +2459,7 @@
         sendMail('changes', view.key); queueSave(true); return; }
       case 'copyOutline': navigator.clipboard.writeText(outlineText(view.key).body).then(() => { el.textContent = 'Copied ✓'; }).catch(() => { el.textContent = 'Copy failed'; }); return;
       case 'unlock': draft.locked = null; return queueSave(true);
-      case 'useHotd': { const n = el.dataset.n; const sh = draft.slots.find((x) => x.label === 'Sermon Hymn') || (draft.slots.push({ label: 'Sermon Hymn', value: '', note: '' }), draft.slots[draft.slots.length - 1]);
+      case 'useHotd': { const n = el.dataset.n; const sh = draft.slots.find((x) => x.label === 'Hymn of the Day') || (draft.slots.push({ label: 'Hymn of the Day', value: '', note: '' }), draft.slots[draft.slots.length - 1]);
         sh.value = `LSB ${n} "${HY.titleFor(n)}"`; sh.note = 'Hymn of the Day'; return queueSave(true); }
       case 'delCustom': if (confirmInline(el, 'Delete this service?')) { store.remove(view.key); location.hash = '#calendar'; } return;
     }

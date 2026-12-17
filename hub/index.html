@@ -308,6 +308,9 @@ dialog#sheet::backdrop { background: var(--backdrop); }
   body { background: #fff; } main { padding: 0; max-width: none; } .card { break-inside: avoid; }
 }
 
+a[href="#/numbers"], .themebtn { display: none !important; }
+.grid > *, .card { min-width: 0; } .card svg { max-width: 100%; height: auto; }
+:root { color-scheme: light; }
 /* Mount Calvary palette: wine band, parchment page, sage highlight, Fraunces + Source Sans 3 */
 :root:not([data-theme="dark"]) { --bg:#f8f4ee; --ink:#2a1a1f; --muted:#62525a; --line:#e6ddd3; --soft:#f1eae1; --hover:#f6efe7;
   --accent:#8c2f39; --accent-hover:#74252f; --accent-2:#74252f; --navy:#3a1420; --navy-2:#5a2333; --on-navy:#f6efe4; --on-navy-2:#d9c7b8; --sky:#a9c5a0;
@@ -317,8 +320,8 @@ dialog#sheet::backdrop { background: var(--backdrop); }
 :root[data-theme="dark"] { --navy:#240b13; --navy-2:#3d1622; --accent:#e08a93; --accent-hover:#eda3aa; --accent-2:#eda3aa; --sky:#a9c5a0; --on-accent:#240b13; }
 .demo-banner, .demo-banner a { color:#1f2a1c; }
 </style>
-<script src="../config.js?v=3"></script>
-<script src="../gate.js?v=3"></script>
+<script src="../config.js?v=4"></script>
+<script src="../gate.js?v=4"></script>
 </head>
 <body>
 <header class="top" id="top"></header>
@@ -326,7 +329,7 @@ dialog#sheet::backdrop { background: var(--backdrop); }
 <nav class="tabbar" id="tabbar" aria-label="Sections"></nav>
 <dialog id="sheet"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="firebase-config.js?v=3"></script>
+<script src="firebase-config.js?v=4"></script>
 <script type="module" src="js/app.js"></script>
 </body>
 </html>

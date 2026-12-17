@@ -43,7 +43,9 @@ let current = '';
 function route() { const [, v = '', p = ''] = (location.hash || '').split('/'); return { v: decodeURIComponent(v), p: decodeURIComponent(p) }; }
 export function go(path) { location.hash = '#/' + path; }
 
-function visible() { return store.who && store.who.role ? VIEWS.filter((v) => v.show(store)) : []; }
+// Mount Calvary demo: keep it to the four screens staff need first
+const DEMO_VIEWS = ['board', 'people', 'care', 'maint'];
+function visible() { return store.who && store.who.role ? VIEWS.filter((v) => DEMO_VIEWS.includes(v.id) && v.show(store)) : []; }
 
 function drawChrome(active) {
   const vs = visible().filter((v) => !v.hidden);

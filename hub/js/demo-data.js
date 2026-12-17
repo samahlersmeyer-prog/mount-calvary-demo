@@ -67,7 +67,9 @@ export function demoSeed(today = new Date()) {
   const CH = [['baptism', 1], ['adultBaptism', 1], ['confirmation', 1], ['adultConfirmation', 1], ['transferIn', 3], ['profession', 1],
     ['transferOut', 2], ['death', 4], ['removed', 1], ['released', 0]];
   for (const [type, count] of CH) for (let i = 0; i < count; i++) {
-    const m = pick(members);
+    const kids = ['baptism', 'confirmation'].includes(type);
+    const pool = members.filter((x) => kids ? x.rel === 'child' : x.rel !== 'child');
+    const m = pick(pool);
     out.changes.push({ id: id('c'), type, memberId: m.id, name: `${m.first} ${m.last}`, date: iso(addDays(T, -int(5, 360))) });
     if (['transferOut', 'death', 'removed', 'released'].includes(type)) m.status = 'former';
   }
@@ -94,13 +96,15 @@ export function demoSeed(today = new Date()) {
       monthTotals[d.slice(0, 7)] = (monthTotals[d.slice(0, 7)] || 0) + amount;
     }
   }
-  let cash = 212000;
+  let cash = 210000;
+  const commNow = members.filter((m) => m.status === 'communicant').length;
+  const bapNow = members.filter((m) => m.status === 'communicant' || m.status === 'baptized').length;
   const keys = Object.keys(monthTotals).sort().slice(-12);
   keys.forEach((k, i) => {
     const giving = Math.round(monthTotals[k]);
     const expenses = Math.round(15200 + int(-1800, 1800));
-    cash += giving - expenses;
-    out.monthly.push({ id: k, giving, expenses, cash, communicant: 101 - Math.round(i / 4), baptized: 112 - Math.round(i / 5) });
+    cash = Math.round((cash + giving - expenses) / 500) * 500;
+    out.monthly.push({ id: k, giving, expenses, cash, communicant: commNow + Math.round((keys.length - 1 - i) / 4), baptized: bapNow + Math.round((keys.length - 1 - i) / 5) });
   });
   out.settings.push({ id: 'church', name: 'Mount Calvary Lutheran Church', budgetYear: T.getUTCFullYear(), givingBudget: 186000 });
 
@@ -138,11 +142,11 @@ export function demoSeed(today = new Date()) {
     const d = addDays(T, (dow - T.getUTCDay() + 7) % 7);
     out.bookings.push({ id: id('b'), roomId: R[room], title, date: iso(d), start, end, repeat });
   }
-  const WO = [['Thermostat in sanctuary reads 5° low', 'Sanctuary', 'normal', 'open', 'Landlord (Miller Holdings)', 0, ''], ['Replace HVAC filters', 'Storage / Mechanical', 'normal', 'open', 'Property team', 80, 'quarterly'],
-    ['Water stain on Fellowship Hall ceiling tile', 'Fellowship Hall', 'urgent', 'in progress', 'Landlord (Miller Holdings)', 0, ''], ['Narthex door closer slams', 'Narthex', 'normal', 'open', 'Property team', 60, ''],
+  const WO = [['Thermostat in sanctuary reads 5° low', 'Sanctuary', 'normal', 'open', 'Landlord', 0, ''], ['Replace HVAC filters', 'Storage / Mechanical', 'normal', 'open', 'Property team', 80, 'quarterly'],
+    ['Water stain on Fellowship Hall ceiling tile', 'Fellowship Hall', 'urgent', 'in progress', 'Landlord', 0, ''], ['Narthex door closer slams', 'Narthex', 'normal', 'open', 'Property team', 60, ''],
     ['Kitchen fridge not holding temp', 'Kitchen', 'normal', 'open', 'Dianne', 0, ''], ['Projector bulb dim (livestream)', 'Sanctuary', 'low', 'open', 'AV volunteer', 140, ''],
     ['Test fire extinguishers', 'Storage / Mechanical', 'normal', 'done', 'Fire Safety Co', 90, 'yearly'], ['Keyboard/organ service', 'Sanctuary', 'normal', 'open', 'Organ tech', 250, 'yearly'],
-    ['Parking lot light out by suite entrance', 'Parking Lot (shared)', 'low', 'open', 'Landlord (Miller Holdings)', 0, ''], ['Take down Christmas trees (Jan 16)', 'Sanctuary', 'low', 'open', 'Volunteers', 0, 'yearly']];
+    ['Parking lot light out by suite entrance', 'Parking Lot (shared)', 'low', 'open', 'Landlord', 0, ''], ['Take down Christmas trees (Jan 16)', 'Sanctuary', 'low', 'open', 'Volunteers', 0, 'yearly']];
   for (const [title, room, priority, status, who, cost, recurring] of WO) {
     out.workorders.push({ id: id('w'), title, roomId: R[room] || '', priority, status, who, cost, recurring,
       due: iso(addDays(T, int(-10, 40))), created: iso(addDays(T, -int(2, 60))), notes: '' });

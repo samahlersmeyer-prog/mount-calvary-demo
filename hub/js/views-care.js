@@ -40,7 +40,8 @@ function dueTab(store) {
   const reminders = visits.filter((v) => v.nextDate && v.nextDate <= addDaysISO(t, 7) && !(last[v.memberId] > v.date))
     .sort((a, b) => (a.nextDate < b.nextDate ? -1 : 1));
   const adults = store.list('members').filter((m) => (m.status === 'communicant' || m.shutIn) && m.rel !== 'child');
-  const stale = adults.filter((m) => !last[m.id] || daysBetween(last[m.id], t) > 90)
+  // Mount Calvary demo: track shut-ins (monthly home communion), not every member
+  const stale = adults.filter((m) => m.shutIn && (!last[m.id] || daysBetween(last[m.id], t) > 30))
     .sort((a, b) => (b.shutIn ? 1 : 0) - (a.shutIn ? 1 : 0) || (last[a.id] || '').localeCompare(last[b.id] || '') || (a.last || '').localeCompare(b.last || ''));
   const shown = ui.all ? stale : stale.slice(0, 25);
   const month = t.slice(0, 7);
@@ -51,11 +52,11 @@ function dueTab(store) {
   return { html: `<div class="stats">
       <div class="stat"><small>Visits this month</small><b>${visits.filter((v) => v.date.startsWith(month)).length}</b></div>
       <div class="stat"><small>Reminders due</small><b class="${reminders.length ? 'warn' : ''}">${reminders.length}</b></div>
-      <div class="stat"><small>Not seen in 90 days</small><b>${stale.length}</b></div>
+      <div class="stat"><small>Shut-ins due</small><b>${stale.length}</b></div>
       <div class="stat"><small>Shut-ins</small><b>${adults.filter((m) => m.shutIn).length}</b></div></div>
     <div class="grid two">
     <div class="card"><h2>Reminders</h2>${reminders.length ? `<ul class="list">${reminders.map((v) => `<li><button class="row" type="button" data-for="${esc(v.memberId)}"><span class="main"><b>${esc(v.name)}</b><small>Last: ${esc(VISIT_TYPES[v.type] || v.type)} ${fmtDate(v.date, { month: 'short', day: 'numeric' })}</small></span><span class="end ${v.nextDate < t ? 'bad' : 'warn'}">${v.nextDate < t ? 'Overdue' : 'Due'} ${fmtDate(v.nextDate, { month: 'short', day: 'numeric' })}</span></button></li>`).join('')}</ul>` : '<p class="muted">No visits due this week. Set a "next visit" date when you log one and it shows up here.</p>'}</div>
-    <div class="card"><h2>Not seen in 90 days</h2><p class="muted" style="font-size:13.5px;margin-top:0">Shut-ins first, then longest since your last visit. Tap to log a visit.</p>
+    <div class="card"><h2>Shut-ins due for a visit</h2><p class="muted" style="font-size:13.5px;margin-top:0">Not visited in the last 30 days, longest first. Tap to log a visit.</p>
       <ul class="list">${shown.map((m) => `<li><button class="row" type="button" data-for="${esc(m.id)}"><span class="main"><b>${esc(m.first)} ${esc(m.last)}</b><small>${m.shutIn ? 'Shut-in · ' : ''}${last[m.id] ? 'Last visit ' + fmtDate(last[m.id]) : 'No visit logged'}</small></span><span class="end">＋</span></button></li>`).join('')}</ul>
       ${stale.length > shown.length ? `<button class="btn full" type="button" id="showAll">Show all ${stale.length}</button>` : ''}</div></div>` };
 }

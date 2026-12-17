@@ -53,7 +53,7 @@ nav.main a:hover { background: var(--wine-2); }
 .times { margin: 30px 0 48px; display: grid; gap: 2px; max-width: 460px; border-radius: 14px; overflow: hidden; }
 .times div { background: var(--wine-2); padding: 14px 18px; display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
 .times b { font: 500 22px/1.2 var(--serif); }
-.times span { color: var(--cream-2); font-size: 16px; text-align: right; }
+.times span { color: var(--cream); font-size: 18px; text-align: right; }
 @media (max-width: 520px) { .times div { flex-direction: column; gap: 2px; } .times span { text-align: left; } }
 .hero .art { align-self: end; }
 .hero .art svg { display: block; width: 100%; height: auto; }
@@ -66,6 +66,7 @@ nav.main a:hover { background: var(--wine-2); }
 .btn.ghost:hover { background: var(--wine-2); }
 .btn svg { width: 18px; height: 18px; }
 @media (max-width: 860px) { .hero .wrap { grid-template-columns: 1fr; padding-top: 36px; } .hero .art { max-width: 420px; margin: 0 auto -4px; } .cta { margin-top: 0; } }
+@media (max-width: 520px) { .hero .art { max-width: 240px; } .hero .wrap { padding-top: 24px; gap: 8px; } .times { margin: 22px 0 28px; } .cta { margin-bottom: 20px; } ol.hymns li { grid-template-columns: 1fr; gap: 2px; } nav.main a { font-size: 15px; padding: 8px 8px; } }
 
 /* Sections */
 section { padding: 84px 0; }
@@ -140,11 +141,11 @@ footer a { color: var(--cream); }
 footer p { margin: 0 0 6px; }
 footer .verse { font: italic 400 20px/1.4 var(--serif); color: var(--cream); max-width: 30ch; }
 </style>
-<script src="config.js?v=3"></script>
-<script src="gate.js?v=3"></script>
+<script src="config.js?v=4"></script>
+<script src="gate.js?v=4"></script>
 </head>
 <body>
-<div class="demo"><b>Demo</b> · a proposed new website for Mount Calvary. Events and service times are real; This Sunday comes from the worship planner demo. · <a href="hub/" style="color:#1f2a1c;font-weight:700">Church Hub</a> · <a href="planner/" style="color:#1f2a1c;font-weight:700">Worship Planner</a></div>
+<div class="demo"><b>Demo site</b> · <a href="hub/" style="color:#1f2a1c;font-weight:700">Church Hub</a> · <a href="planner/" style="color:#1f2a1c;font-weight:700">Worship Planner</a></div>
 
 <header class="site">
   <div class="wrap">
@@ -167,11 +168,11 @@ footer .verse { font: italic 400 20px/1.4 var(--serif); color: var(--cream); max
       <div class="times" role="list">
         <div role="listitem"><b>Divine Service</b><span>Sundays 9:30 am</span></div>
         <div role="listitem"><b>Bible Study</b><span>Sundays 10:45 am, after fellowship</span></div>
-        <div role="listitem"><b>Christmas Eve</b><span>Thursday, Dec 24 · 4:00 pm</span></div>
+        <div role="listitem" data-until="2026-12-24"><b>Christmas Eve</b><span>Thursday, Dec 24 · 4:00 pm</span></div>
+        <div role="listitem"><b>Where</b><span><a href="https://www.google.com/maps/search/?api=1&amp;query=6721+Old+Trail+Rd+Fort+Wayne+IN+46809" target="_blank" rel="noopener" style="color:inherit">6721 Old Trail Rd, Suite 300</a></span></div>
       </div>
       <div class="cta">
         <a class="btn sage" href="#visit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Plan a visit</a>
-        <a class="btn ghost" href="https://www.youtube.com/results?search_query=Mount+Calvary+Lutheran+Church+Fort+Wayne" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>Watch online</a>
       </div>
     </div>
     <div class="art" aria-hidden="true">
@@ -195,12 +196,10 @@ footer .verse { font: italic 400 20px/1.4 var(--serif); color: var(--cream); max
       <h3 id="sunName"></h3>
       <p class="sermon" id="sunSermon"></p>
       <dl class="readings" id="sunReadings"></dl>
-      <p class="feed"><i></i> Filled in automatically from the worship planner each week.</p>
     </div>
     <div>
       <h2 style="font-size:24px;margin-bottom:14px">Hymns</h2>
       <ol class="hymns" id="sunHymns"></ol>
-      <p style="margin-top:22px"><a href="#bulletin">Download this week’s bulletin</a> · <a href="#messenger">December Monthly Messenger</a></p>
     </div>
   </div>
 </section>
@@ -221,10 +220,10 @@ footer .verse { font: italic 400 20px/1.4 var(--serif); color: var(--cream); max
     <div class="groups">
       <article><span class="when">Wednesdays · 10 am to about 1 pm</span><h3>Wednesday Activity Group</h3><p>Games, puzzles, service projects and good company in the middle of the week. Bring a friend.</p></article>
       <article><span class="when">Sundays · 10:45 am</span><h3>Bible Study</h3><p>Stay after fellowship for an hour in God’s Word with Pastor Tom.</p></article>
-      <article><span class="when">Monthly</span><h3>Lydia Circle</h3><p>A deaconess gathering for prayer, study and care for one another.</p></article>
+      <article><span class="when">Monthly</span><h3>Lydia Circle</h3><p>A women’s circle led by Deaconess Jeana Moe for prayer, study and care for one another.</p></article>
       <article><span class="when">Monthly · then lunch at Rich’s</span><h3>Women’s Devotions &amp; Prayer</h3><p>A morning of devotions and prayer, followed by lunch together at Rich’s Restaurant.</p></article>
       <article><span class="when">LWML</span><h3>Mighty Mite Box</h3><p>Our small change supports Latino Ministry and Pastoral Preparation in the Indiana District.</p></article>
-      <article><span class="when">Ongoing</span><h3>Visitation &amp; Pastoral Care</h3><p>Pastor Karl Frincke and Deaconess Jeana Moe visit members who are homebound or in the hospital. Let the office know who needs a visit.</p></article>
+      <article><span class="when">Ongoing</span><h3>Visitation &amp; Pastoral Care</h3><p>Pastor Tom and Deaconess Jeana Moe visit members who are homebound or in the hospital. Let the office know who needs a visit.</p></article>
     </div>
   </div>
 </section>
@@ -254,9 +253,18 @@ footer .verse { font: italic 400 20px/1.4 var(--serif); color: var(--cream); max
     <h2>Who you’ll meet</h2>
     <div class="people">
       <div><h3>Rev. Dr. Thomas Ahlersmeyer</h3><span class="role">Pastor</span><p>Installed January 4, 2026 by Rev. Dr. Daniel Brege, Indiana District President Emeritus. Pastor Tom serves Mount Calvary part-time.</p></div>
-      <div><h3>Deaconess Jeana Moe</h3><span class="role">Visitation &amp; Pastoral Care</span><p>Coordinates visits with Pastor Karl Frincke and leads the Lydia Circle.</p></div>
+      <div><h3>Deaconess Jeana Moe</h3><span class="role">Visitation &amp; Pastoral Care</span><p>Coordinates visits to members who are homebound or in the hospital, and leads the Lydia Circle.</p></div>
       <div><h3>Church Office</h3><span class="role">Jordan Croucher</span><p><a href="mailto:church@mtcfw.org">church@mtcfw.org</a><br><a href="tel:+12607474121">(260) 747-4121</a></p></div>
     </div>
+  </div>
+</section>
+
+<section id="communion" class="sunday">
+  <div class="wrap">
+    <h2>Communion at Mount Calvary</h2>
+    <p>At Mount Calvary, we believe that in Holy Communion Jesus truly comes to us with His body and blood, given in, with, and under the bread and wine for the forgiveness of sins and the strengthening of faith. This meal is one of God’s gifts to His people, bringing us Christ’s grace and drawing us together in unity.</p>
+    <p>As the Small Catechism teaches, those who receive this gift are called to examine themselves: recognizing their sin, trusting in Jesus for forgiveness, believing that Christ is truly present in this meal, and desiring to live in faith and love.</p>
+    <p>Because we believe Communion expresses a shared confession of faith, Mount Calvary practices communion in fellowship with the teachings of The Lutheran Church—Missouri Synod. If you are not communing today or would like to learn more, you are warmly invited to come forward for a blessing by crossing your arms over your chest, or speak with Pastor Tom after the service.</p>
   </div>
 </section>
 
@@ -293,7 +301,7 @@ footer .verse { font: italic 400 20px/1.4 var(--serif); color: var(--cream); max
 <footer>
   <div class="wrap">
     <div><p class="verse">“This is the day that the Lord has made; let us rejoice and be glad in it.”</p><p>Psalm 118:24</p></div>
-    <div><p><b style="color:var(--cream)">Mount Calvary Lutheran Church</b></p><p>6721 Old Trail Rd., Suite 300, Fort Wayne, IN 46809</p><p><a href="tel:+12607474121">(260) 747-4121</a> · <a href="mailto:church@mtcfw.org">church@mtcfw.org</a></p><p>Lutheran Church–Missouri Synod · Indiana District</p></div>
+    <div><p><b style="color:var(--cream)">Mount Calvary Lutheran Church</b></p><p>6721 Old Trail Rd., Suite 300, Fort Wayne, IN 46809</p><p><a href="tel:+12607474121">(260) 747-4121</a> · <a href="mailto:church@mtcfw.org">church@mtcfw.org</a></p><p>The Lutheran Church—Missouri Synod · Indiana District</p></div>
   </div>
 </footer>
 
@@ -302,20 +310,20 @@ footer .verse { font: italic 400 20px/1.4 var(--serif); color: var(--cream); max
 const SUNDAYS = [
   { date: '2026-12-20', name: 'Fourth Sunday in Advent', sermon: 'Behold, the Virgin',
     readings: [['Old Testament', '2 Samuel 7:1–11, 16'], ['Psalm', 'Psalm 89:1–5 (19–29)'], ['Epistle', 'Romans 16:25–27'], ['Gospel', 'Luke 1:26–38']],
-    hymns: [['Opening', 'LSB 332 Savior of the Nations, Come'], ['Sermon hymn', 'LSB 357 O Come, O Come, Emmanuel'], ['Distribution', 'LSB 359 Lo, How a Rose E’er Blooming'], ['Closing', 'LSB 350 Come, Thou Precious Ransom, Come']] },
+    hymns: [['Opening', 'LSB 332 Savior of the Nations, Come'], ['Hymn of the Day', 'LSB 357 O Come, O Come, Emmanuel'], ['Distribution', 'LSB 359 Lo, How a Rose E’er Blooming'], ['Closing', 'LSB 350 Come, Thou Precious Ransom, Come']] },
   { date: '2026-12-27', name: 'First Sunday after Christmas', sermon: '',
-    readings: [['Old Testament', 'Isaiah 61:10—62:3'], ['Psalm', 'Psalm 111'], ['Epistle', 'Galatians 4:4–7'], ['Gospel', 'Luke 2:22–40']],
-    hymns: [['Opening', 'LSB 379 O Come, All Ye Faithful'], ['Hymn of praise', 'LSB 368 Angels We Have Heard on High'], ['Sermon hymn', 'LSB 370 What Child Is This'], ['Closing', 'LSB 387 Joy to the World']] },
+    readings: [['Old Testament', 'Isaiah 61:10–62:3'], ['Psalm', 'Psalm 111'], ['Epistle', 'Galatians 4:4–7'], ['Gospel', 'Luke 2:22–40']],
+    hymns: [['Opening', 'LSB 379 O Come, All Ye Faithful'], ['Hymn of Praise', 'LSB 368 Angels We Have Heard on High'], ['Hymn of the Day', 'LSB 389 Let All Together Praise Our God'], ['Distribution', 'LSB 370 What Child Is This'], ['Closing', 'LSB 387 Joy to the World']] },
   { date: '2027-01-03', name: 'Second Sunday after Christmas', sermon: '',
     readings: [['Old Testament', '1 Kings 3:4–15'], ['Psalm', 'Psalm 119:97–104'], ['Epistle', 'Ephesians 1:3–14'], ['Gospel', 'Luke 2:40–52']],
-    hymns: [['Opening', 'LSB 397 As with Gladness Men of Old'], ['Sermon hymn', 'LSB 399 The Star Proclaims the King Is Here'], ['Closing', 'LSB 395 O Morning Star, How Fair and Bright']] },
+    hymns: [['Opening', 'LSB 384 Of the Father’s Love Begotten'], ['Hymn of the Day', 'LSB 410 Within the Father’s House'], ['Closing', 'LSB 395 O Morning Star, How Fair and Bright']] },
 ];
 const EVENTS = [
   ['2026-12-19', 'Crafty Saturday', '1–3 pm, weather permitting.'],
   ['2026-12-20', 'Mighty Mite Box collection', 'During the Divine Service.'],
   ['2026-12-21', 'Remembrance and Renewal', '4:30 pm. A quiet service for anyone grieving through the holidays.'],
   ['2026-12-24', 'Christmas Eve worship', '4:00 pm.'],
-  ['2027-01-09', 'Lydia Circle', '10:30 am deaconess gathering.'],
+  ['2027-01-09', 'Lydia Circle', '10:30 am, led by Deaconess Jeana Moe.'],
   ['2027-01-12', 'Women’s devotions & prayer', '10 am, then lunch at Rich’s Restaurant.'],
   ['2027-01-16', 'Taking down the Christmas trees', '9 am. Many hands make light work.'],
   ['2027-04-16', 'Indiana District LWML Retreat', 'April 16–17 at the Farmstead Inn, Shipshewana.'],
@@ -324,6 +332,7 @@ const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','
 const parse = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const today = new Date(); today.setHours(0, 0, 0, 0);
+document.querySelectorAll('[data-until]').forEach((el) => { if (parse(el.dataset.until) < today) el.remove(); });
 const sun = SUNDAYS.find((s) => parse(s.date) >= today) || SUNDAYS[SUNDAYS.length - 1];
 const d = parse(sun.date);
 document.getElementById('sunDate').textContent = `Sunday, ${['January','February','March','April','May','June','July','August','September','October','November','December'][d.getMonth()]} ${d.getDate()} · 9:30 am`;
